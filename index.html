@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>lara </title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pour Lara — Avec Amour</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0a0d;
+      --rose:#ff4d6d;
+      --rose2:#ff8fa3;
+      --or:#ffd166;
+      --violet:#6c63ff;
+      --text:#f8f7fb;
+      --blur: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 10% -10%, rgba(255,77,109,.18), transparent), radial-gradient(1000px 600px at 110% 10%, rgba(108,99,255,.15), transparent), var(--bg); color:var(--text); font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji";}
+    a{color:inherit}
+
+    /* Header */
+    header{
+      position:relative; min-height:95vh; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; padding:80px 20px;
+    }
+    .glow{position:absolute; inset:-20%; background: radial-gradient(600px 300px at 30% 20%, rgba(255,77,109,.25), transparent), radial-gradient(600px 400px at 70% 80%, rgba(108,99,255,.25), transparent); filter: blur(var(--blur)); opacity:.9;}
+    .title{
+      position:relative; z-index:2; max-width:900px;
+    }
+    .title h1{
+      font-family:"Playfair Display", serif; font-size: clamp(2.4rem, 6vw, 6rem); line-height:1.05; margin:0; letter-spacing:.5px;
+      background: linear-gradient(90deg, var(--rose), var(--or), var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 6px 24px rgba(255,77,109,.35));
+    }
+    .subtitle{font-size: clamp(1rem, 2.5vw, 1.3rem); opacity:.9; margin-top:16px}
+    .cta{
+      margin-top:28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+    }
+    .btn{
+      padding:12px 20px; border-radius:999px; border:1px solid rgba(255,255,255,.15); backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color:var(--text); cursor:pointer; font-weight:600; transition:.25s transform, .25s box-shadow;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow:0 10px 30px rgba(255,77,109,.25)}
+    .btn.rose{ background:linear-gradient(90deg, var(--rose), var(--rose2)); border:0; color:white}
+
+    /* Floating hearts */
+    .heart{position:absolute; width:18px; height:18px; transform:rotate(45deg); pointer-events:none;}
+    .heart:before, .heart:after{content:''; position:absolute; width:18px; height:18px; background:inherit; border-radius:50%}
+    .heart:before{left:-9px}
+    .heart:after{top:-9px}
+
+    /* Sections */
+    section{padding:80px 20px; max-width:1100px; margin:0 auto}
+    h2{font-family:"Playfair Display", serif; font-size: clamp(1.8rem, 3.8vw, 3rem); margin:0 0 18px}
+    .lead{opacity:.9; margin:0 0 32px}
+
+    .card{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); border-radius:24px; padding:22px; box-shadow: 0 20px 60px rgba(0,0,0,.25)}
+
+    /* Timeline */
+    .timeline{position:relative; margin-top:18px}
+    .timeline:before{content:''; position:absolute; left:22px; top:0; bottom:0; width:2px; background:linear-gradient(var(--violet), var(--rose)); opacity:.4}
+    .event{position:relative; display:flex; gap:18px; padding-left:54px; margin:18px 0}
+    .event .dot{position:absolute; left:14px; width:18px; height:18px; background:linear-gradient(180deg, var(--or), var(--rose)); border-radius:50%; box-shadow:0 0 0 6px rgba(255,255,255,.05)}
+    .event h3{margin:0 0 6px; font-size:1.05rem}
+    .event p{margin:0; opacity:.9}
+
+    /* Gallery */
+    .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:14px}
+    .grid img{width:100%; height:260px; object-fit:cover; border-radius:18px; border:1px solid rgba(255,255,255,.12); transition: transform .3s}
+    .grid img:hover{transform: scale(1.02)}
+
+    /* Letter */
+    .letter{font-size:1.05rem; line-height:1.7}
+
+    /* Countdown */
+    .countdown{display:flex; gap:12px; flex-wrap:wrap}
+    .pill{min-width:110px; text-align:center; padding:14px 16px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1)}
+    .pill .num{font-size:1.6rem; font-weight:700}
+    .pill .lbl{opacity:.85; font-size:.9rem}
+
+    /* Modal surprise */
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.5); backdrop-filter: blur(4px); z-index:50}
+    .modal.open{display:flex}
+    .modal .box{background: radial-gradient(120% 120% at 10% 10%, rgba(255,77,109,.25), transparent), rgba(20,18,25,.95); border:1px solid rgba(255,255,255,.12); padding:28px; border-radius:22px; width:min(620px, 92vw); text-align:center}
+    .modal h3{font-family:"Playfair Display", serif; font-size:2rem; margin:0 0 10px}
+
+    footer{padding:40px 20px; text-align:center; opacity:.8}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="title">
+      <h1>Pour Lara, avec tout mon amour</h1>
+      <p class="subtitle">Chaque jour à tes côtés est une chanson qui ne s'arrête jamais ❤️</p>
+      <div class="cta">
+        <a href="#histoire" class="btn">Notre histoire</a>
+        <a href="#lettre" class="btn">Lettre d'amour</a>
+        <button class="btn rose" id="btnSurprise">Surprise ❤️</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="histoire">
+    <h2>Notre histoire</h2>
+    <p class="lead">Quelques jalons d'un chemin qui ne fait que commencer…</p>
+    <div class="timeline card">
+      <div class="event">
+        <span class="dot"></span>
+        <div>
+          <h3>La première rencontre — <em>Marseille</em></h3>
+          <p>Nos regards se croisent, le temps s'arrête. Le reste appartient à nous.</p>
+        </div>
+      </div>
+      <div class="event">
+        <span class="dot"></span>
+        <div>
+          <h3>Premier rendez‑vous</h3>
+          <p>Des rires, des confidences, des promesses silencieuses.</p>
+        </div>
+      </div>
+      <div class="event">
+        <span class="dot"></span>
+        <div>
+          <h3>Notre chanson</h3>
+          <p>Chaque note nous ramène à ce moment parfait où tout a commencé.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <h2>Galerie de souvenirs</h2>
+    <p class="lead">Quelques images pour se souvenir, et encore tant à créer…</p>
+    <div class="grid">
+      <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop" alt="Souvenir 1">
+      <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?q=80&w=1200&auto=format&fit=crop" alt="Souvenir 2">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop" alt="Souvenir 3">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="Souvenir 4">
+    </div>
+  </section>
+
+  <section id="lettre">
+    <h2>Lettre d'amour</h2>
+    <div class="card letter" contenteditable="true" title="Clique pour personnaliser ton message">
+      Lara,
+      <br><br>
+      J'aime ta voix qui rassure, tes yeux qui sourient avant même tes lèvres, et ta façon de rendre le monde plus doux. 
+      Merci d'être mon aujourd'hui préféré et tous mes lendemains. 
+      <br><br>
+      — Pour toujours ❤️
+    </div>
+  </section>
+
+  <section id="compte">
+    <h2>Compte à rebours</h2>
+    <p class="lead">En attendant notre prochaine date importante…</p>
+    <div class="countdown" id="countdown">
+      <div class="pill"><div class="num" id="j">00</div><div class="lbl">jours</div></div>
+      <div class="pill"><div class="num" id="h">00</div><div class="lbl">heures</div></div>
+      <div class="pill"><div class="num" id="m">00</div><div class="lbl">minutes</div></div>
+      <div class="pill"><div class="num" id="s">00</div><div class="lbl">secondes</div></div>
+    </div>
+  </section>
+
+  <footer>
+    Fait avec ❤️ pour Lara — <span id="year"></span>
+  </footer>
+
+  <!-- Modal Surprise -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <h3>Je t'aime, Lara</h3>
+      <p>Plus que les mots, plus que les étoiles. Toujours.</p>
+      <div class="cta" style="margin-top:22px">
+        <button class="btn" id="closeModal">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Paramètres à personnaliser =====
+    const NOM = "Lara";                            // Nom affiché
+    const DATE_SPECIALE = "2025-12-31T00:00:00";   // Prochaine date (YYYY-MM-DDTHH:MM:SS)
+
+    // ===== Titre dynamique =====
+    document.title = `Pour ${NOM} — Avec Amour`;
+
+    // ===== Année footer =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Compte à rebours =====
+    const target = new Date(DATE_SPECIALE).getTime();
+    const ids = { j: 'j', h: 'h', m: 'm', s: 's' };
+    setInterval(() => {
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const j = Math.floor(diff / (1000*60*60*24)); diff -= j*(1000*60*60*24);
+      const h = Math.floor(diff / (1000*60*60));    diff -= h*(1000*60*60);
+      const m = Math.floor(diff / (1000*60));       diff -= m*(1000*60);
+      const s = Math.floor(diff / 1000);
+      document.getElementById(ids.j).textContent = String(j).padStart(2,'0');
+      document.getElementById(ids.h).textContent = String(h).padStart(2,'0');
+      document.getElementById(ids.m).textContent = String(m).padStart(2,'0');
+      document.getElementById(ids.s).textContent = String(s).padStart(2,'0');
+    }, 1000);
+
+    // ===== Pluie de cœurs =====
+    function heartColor(){
+      const colors = ["#ff4d6d","#ff8fa3","#ffd166","#c77dff","#bde0fe"];
+      return colors[Math.floor(Math.random()*colors.length)];
+    }
+    function spawnHeart(x, y){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = x + 'px';
+      h.style.top  = y + 'px';
+      h.style.background = heartColor();
+      const size = 12 + Math.random()*18;
+      h.style.width = h.style.height = size + 'px';
+      h.style.opacity = .9;
+      document.body.appendChild(h);
+      const dx = (Math.random() - .5) * 160; // dispersion horizontale
+      const dy = - (120 + Math.random()*220); // montée
+      const rot = (Math.random() - .5) * 60;
+      const dur = 1200 + Math.random()*900;
+      const start = performance.now();
+      const animate = (t)=>{
+        const p = Math.min(1, (t - start)/dur);
+        h.style.transform = `translate(${dx*p}px, ${dy*p}px) rotate(${45+rot*p}deg)`;
+        h.style.opacity = 1 - p;
+        if(p<1) requestAnimationFrame(animate); else h.remove();
+      };
+      requestAnimationFrame(animate);
+    }
+    function burstHearts(cx, cy, n=24){
+      for(let i=0;i<n;i++) setTimeout(()=>spawnHeart(cx, cy), i*15);
+    }
+
+    // ===== Modal surprise =====
+    const modal = document.getElementById('modal');
+    const btn = document.getElementById('btnSurprise');
+    const closeBtn = document.getElementById('closeModal');
+
+    btn.addEventListener('click', (e)=>{
+      modal.classList.add('open');
+      const rect = e.target.getBoundingClientRect();
+      burstHearts(rect.left + rect.width/2, rect.top + window.scrollY);
+    });
+    closeBtn.addEventListener('click', ()=> modal.classList.remove('open'));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('open'); });
+
+    // Effet cœurs sur clic partout
+    window.addEventListener('click', (e)=>{
+      if(!modal.classList.contains('open')) burstHearts(e.pageX, e.pageY, 12);
+    });
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
